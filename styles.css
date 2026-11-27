@@ -264,6 +264,8 @@ form.card { display: grid; gap: 18px; }
 .convo { position: relative; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: #0b0918; color: #fff; }
 .scene-photo { position: absolute; inset: 0; overflow: hidden; }
 .scene-photo img, .scene-photo video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform-origin: 50% 32%; animation: breathe 4.2s ease-in-out infinite alternate; }
+.scene-photo video { animation: none; }
+.convo.talking .scene-photo video { animation: talkbob 0.42s ease-in-out infinite alternate; }
 .convo.talking .scene-photo img { animation: breathe 4.2s ease-in-out infinite alternate, talkbob 0.42s ease-in-out infinite alternate; }
 .convo.happy .scene-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 120px 20px rgba(250, 204, 21, 0.45); animation: glow 0.9s ease-out forwards; }
 .convo.confused .scene-photo { animation: shake 0.45s; }
