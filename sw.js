@@ -1,5 +1,5 @@
 // Offline support: cache the app shell, serve it cache-first, refresh in the background.
-const CACHE = "talktown-v5";
+const CACHE = "talktown-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const ASSETS = [
   "./img/welcome.webp",
   "./img/welcome-thumb.webp",
   "./img/cafe.webp",
+  "./img/cafe-blink.webp",
+  "./img/cafe-talk.webp",
   "./img/cafe-thumb.webp",
   "./img/market.webp",
   "./img/market-thumb.webp",

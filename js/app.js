@@ -1,4 +1,4 @@
-import { getScenes, LANGS, DISTRICTS, VIDEOS } from "./content.js";
+import { getScenes, LANGS, DISTRICTS, VIDEOS, ANIMATED } from "./content.js";
 import { bestReply, pronunciation, normalize } from "./match.js";
 import { speak, stopSpeaking, listen, canListen, canSpeak, voicesFor } from "./speech.js";
 import { flag } from "./art.js";
@@ -404,9 +404,12 @@ function scene(id) {
     document.querySelector(".sheet-wrap")?.remove();
   };
 
+  const alt = `${esc(s.npc.name)}, ${esc(s.npc.role)}, at ${esc(s.name)}`;
   const media = VIDEOS.has(s.id)
     ? `<video src="vid/${s.id}.mp4" poster="${pic(s.id)}" autoplay muted loop playsinline></video>`
-    : `<img src="${pic(s.id)}" alt="${esc(s.npc.name)}, ${esc(s.npc.role)}, at ${esc(s.name)}" />`;
+    : ANIMATED.has(s.id)
+      ? `<div class="rig"><img src="${pic(s.id)}" alt="${alt}" /><img class="f-blink" src="img/${s.id}-blink.webp" alt="" /><img class="f-talk" src="img/${s.id}-talk.webp" alt="" /></div>`
+      : `<img src="${pic(s.id)}" alt="${alt}" />`;
 
   app.innerHTML = `
   <div class="convo" id="stage" style="--c:${s.color}">
@@ -462,7 +465,7 @@ function scene(id) {
     $("#prog").style.width = (done.length / s.objectives.length) * 100 + "%";
   }
   renderObjectives();
-  firstFold = setTimeout(() => alive && missionEl.classList.add("collapsed"), 4500);
+  firstFold = setTimeout(() => alive && missionEl.classList.add("collapsed"), 2500);
   function reach(id) {
     const before = doneObjectives();
     visited.add(id);
@@ -515,11 +518,39 @@ function scene(id) {
     if (mood) stage.classList.add(mood);
   }
 
+  // Living portrait: random blinks, and mouth movement while speaking.
+  const rig = stage.querySelector(".rig");
+  let mouthTimer = null;
+  if (rig) {
+    const blink = () => {
+      if (!alive) return;
+      rig.classList.add("blink");
+      setTimeout(() => rig.classList.remove("blink"), 130);
+      // Sometimes a quick double blink, like people do.
+      if (Math.random() < 0.2) setTimeout(() => { rig.classList.add("blink"); setTimeout(() => rig.classList.remove("blink"), 110); }, 260);
+      setTimeout(blink, 2200 + Math.random() * 3800);
+    };
+    setTimeout(blink, 1200);
+  }
+  function mouth(on) {
+    if (!rig) return;
+    clearTimeout(mouthTimer);
+    rig.classList.remove("open");
+    if (!on) return;
+    const flap = () => {
+      rig.classList.toggle("open");
+      mouthTimer = setTimeout(flap, 90 + Math.random() * 120);
+    };
+    flap();
+  }
+
   async function talk(text, opts) {
+    mouth(true);
     stage.classList.add("talking");
     if (state.speed > 0) await say(text, { ...npcVoice, ...opts });
     else await wait(600 + text.length * 25);
     stage.classList.remove("talking");
+    mouth(false);
   }
 
   // ----- the character's line, shown as a subtitle -----

@@ -22,6 +22,9 @@ export const DISTRICTS = [
 
 // Characters with a looping video in vid/<id>.mp4. Others use their still portrait.
 export const VIDEOS = new Set([]);
+
+// Characters with blink and talk frames (img/<id>-blink.webp, img/<id>-talk.webp).
+export const ANIMATED = new Set(["cafe"]);
 const cache = {};
 
 // Returns the 9 scenes in the requested language. English scenes define the
