@@ -406,7 +406,7 @@ function scene(id) {
 
   const alt = `${esc(s.npc.name)}, ${esc(s.npc.role)}, at ${esc(s.name)}`;
   const media = VIDEOS.has(s.id)
-    ? `<video src="vid/${s.id}.mp4" poster="${pic(s.id)}" autoplay muted loop playsinline></video>`
+    ? `<div class="vrig"><video class="v-idle" src="vid/${s.id}-idle.mp4" poster="${pic(s.id)}" autoplay muted loop playsinline aria-label="${alt}"></video><video class="v-talk" src="vid/${s.id}-talk.mp4" muted loop playsinline preload="auto"></video></div>`
     : ANIMATED.has(s.id)
       ? `<div class="rig"><img src="${pic(s.id)}" alt="${alt}" /><img class="f-blink" src="img/${s.id}-blink.webp" alt="" /><img class="f-talk" src="img/${s.id}-talk.webp" alt="" /></div>`
       : `<img src="${pic(s.id)}" alt="${alt}" />`;
@@ -532,7 +532,20 @@ function scene(id) {
     };
     setTimeout(blink, 1200);
   }
+  const vrig = stage.querySelector(".vrig");
   function mouth(on) {
+    if (vrig) {
+      const t = vrig.querySelector(".v-talk");
+      if (on) {
+        t.currentTime = 0;
+        t.play().catch(() => {});
+        vrig.classList.add("speaking");
+      } else {
+        vrig.classList.remove("speaking");
+        setTimeout(() => !vrig.classList.contains("speaking") && t.pause(), 250);
+      }
+      return;
+    }
     if (!rig) return;
     clearTimeout(mouthTimer);
     rig.classList.remove("open");

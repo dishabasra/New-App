@@ -20,7 +20,8 @@ export const DISTRICTS = [
   { name: "Uptown", xp: 420 },
 ];
 
-// Characters with a looping video in vid/<id>.mp4. Others use their still portrait.
+// Characters with videos: vid/<id>-idle.mp4 (listening) and vid/<id>-talk.mp4 (speaking).
+// Made in Adobe Firefly from video-kit/. Others use their portrait.
 export const VIDEOS = new Set([]);
 
 // Characters with blink and talk frames (img/<id>-blink.webp, img/<id>-talk.webp).

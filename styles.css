@@ -628,3 +628,10 @@ body:has(#app.view-scene) .toast { top: calc(70px + env(safe-area-inset-top)); b
 .rig.blink.open .f-talk { opacity: 0; }
 .convo.talking .rig { animation: breathe 4.2s ease-in-out infinite alternate, talkbob 0.42s ease-in-out infinite alternate; }
 .convo.finished .rig img { filter: blur(3px) brightness(0.7); }
+
+/* video characters: listening clip loops, talking clip fades in while they speak */
+.vrig { position: absolute; inset: 0; }
+.vrig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; animation: none !important; transition: opacity 0.2s; }
+.vrig .v-talk { opacity: 0; }
+.vrig.speaking .v-talk { opacity: 1; }
+.convo.finished .vrig video { filter: blur(3px) brightness(0.7); }
